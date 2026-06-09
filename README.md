@@ -1,240 +1,285 @@
 # Face-Recognition-Prediction
-Face Recognition Prediction using Machine Learining
+
 # Face Recognition Prediction using Machine Learning
-😀 Face Recognition System Using Deep Learning
 
-📌 Project Overview
+readme_content = """
+# Facial Emotion Recognition using EfficientNetB4 on RAF-DB Dataset
 
-The Face Recognition System is a computer vision project that identifies and recognizes human faces from images or live video streams. The system uses Deep Learning and OpenCV techniques to detect faces and compare them with known face images.
+## Project Overview
 
-This project can be used in:
-
-- Attendance Management Systems
-- Security and Surveillance
-- Access Control Systems
-- Smart Authentication Systems
-- Employee Identification
+This project implements a Facial Emotion Recognition (FER) system using Deep Learning and Transfer Learning techniques. The model is trained on the RAF-DB dataset and classifies facial expressions into seven emotion categories.
 
 ---
 
-🎯 Objectives
+## Dataset
 
-- Detect human faces from images or videos.
-- Extract facial features using Deep Learning.
-- Compare unknown faces with known faces.
-- Display the identified person's name.
-- Improve security and automation.
+Dataset: RAF-DB (Real-world Affective Faces Database)
 
----
-
-🧠 Theory
-
-Face Recognition is a biometric technology that identifies individuals based on their facial features.
-
-The process consists of:
-
-1. Face Detection
-
-The system first detects the location of faces in an image.
-
-Example Tools:
-
-- OpenCV Haar Cascade
-- DNN Face Detector
-- MTCNN
-
-2. Feature Extraction
-
-Unique facial features are extracted from detected faces.
-
-Common Models:
-
-- FaceNet
-- VGGFace
-- MobileNetV2
-- DeepFace
-
-3. Face Matching
-
-The extracted features are compared with stored face encodings.
-
-4. Recognition
-
-The system predicts the identity of the detected person.
+Emotion Classes:
+- Angry
+- Disgust
+- Fear
+- Happy
+- Sad
+- Surprise
+- Neutral
 
 ---
 
-📊 Dataset
+## Step 1: Dataset Download
 
-The dataset contains face images of different individuals.
+The dataset is downloaded from Kaggle and extracted into the working directory.
 
-Dataset Structure:
+Commands Used:
 
-dataset/
-│
-├── Person1/
-│   ├── img1.jpg
-│   ├── img2.jpg
-│
-├── Person2/
-│   ├── img1.jpg
-│   ├── img2.jpg
-│
-└── Person3/
-    ├── img1.jpg
+- Download RAF-DB dataset
+- Extract ZIP file
+- Verify folder structure
+
+Purpose:
+To prepare the dataset for training and testing.
 
 ---
 
-🛠 Technologies Used
+## Step 2: Import Required Libraries
+
+The project uses the following libraries:
+
+- TensorFlow and Keras for Deep Learning
+- NumPy for numerical operations
+- OpenCV for image processing and face detection
+- Matplotlib for visualization
+- Scikit-learn for class weight calculation
+
+Purpose:
+These libraries provide all tools required for preprocessing, training, evaluation, and prediction.
+
+---
+
+## Step 3: Data Preprocessing and Augmentation
+
+ImageDataGenerator is used for image preprocessing.
+
+Techniques Applied:
+
+- Rotation
+- Zoom
+- Width Shift
+- Height Shift
+- Shear Transformation
+- Brightness Adjustment
+- Horizontal Flip
+- Validation Split
+
+Purpose:
+To increase dataset diversity and reduce overfitting.
+
+Image Size:
+380 x 380
+
+Batch Size:
+32
+
+---
+
+## Step 4: Loading Dataset
+
+The dataset is loaded using flow_from_directory().
+
+Three datasets are created:
+
+1. Training Dataset
+2. Validation Dataset
+3. Testing Dataset
+
+Purpose:
+To feed images into the neural network in batches.
+
+---
+
+## Step 5: Building the Model
+
+Base Model:
+EfficientNetB4 (Pretrained on ImageNet)
+
+Configuration:
+
+- include_top=False
+- input_shape=(380,380,3)
+
+Purpose:
+EfficientNetB4 extracts high-level facial features from images.
+
+---
+
+## Step 6: Custom Classification Layers
+
+The following layers are added:
+
+- GlobalAveragePooling2D
+- BatchNormalization
+- Dense(1024)
+- Dropout(0.5)
+- Dense(512)
+- Dropout(0.4)
+- Dense(256)
+- Dropout(0.3)
+- Softmax Output Layer
+
+Purpose:
+To classify extracted features into emotion categories.
+
+---
+
+## Step 7: Model Compilation
+
+Optimizer:
+Adam
+
+Learning Rate:
+0.00005
+
+Loss Function:
+Categorical Crossentropy
+
+Metric:
+Accuracy
+
+Purpose:
+Configure the training process.
+
+---
+
+## Step 8: Callbacks
+
+EarlyStopping:
+Stops training when validation accuracy stops improving.
+
+ReduceLROnPlateau:
+Reduces learning rate automatically when validation loss stops improving.
+
+ModelCheckpoint:
+Saves the best model during training.
+
+Purpose:
+Improve training efficiency and prevent overfitting.
+
+---
+
+## Step 9: Class Weight Calculation
+
+Class weights are calculated using compute_class_weight().
+
+Purpose:
+Handle class imbalance and improve performance on minority classes.
+
+---
+
+## Step 10: Initial Training
+
+The EfficientNetB4 base model is frozen.
+
+Training Epochs:
+35
+
+Purpose:
+Train only the newly added classification layers.
+
+---
+
+## Step 11: Fine-Tuning
+
+The last layers of EfficientNetB4 are unfrozen.
+
+Training Epochs:
+20
+
+Learning Rate:
+0.00001
+
+Purpose:
+Improve model performance by adapting EfficientNet features to RAF-DB data.
+
+---
+
+## Step 12: Model Evaluation
+
+The trained model is evaluated on the test dataset.
+
+Metrics:
+
+- Test Loss
+- Test Accuracy
+
+Purpose:
+Measure final model performance.
+
+---
+
+## Step 13: Accuracy Visualization
+
+Training and validation accuracy are plotted using Matplotlib.
+
+Purpose:
+Visualize model learning and detect overfitting.
+
+---
+
+## Step 14: Saving the Model
+
+Model File:
+final_rafdb_model.keras
+
+Purpose:
+Save the trained model for future use.
+
+---
+
+## Step 15: Emotion Prediction on New Images
+
+Prediction Process:
+
+1. Load image using OpenCV.
+2. Detect face using Haar Cascade.
+3. Crop detected face.
+4. Resize image.
+5. Normalize pixel values.
+6. Predict emotion using trained model.
+7. Display emotion label on image.
+
+Output:
+Predicted emotion along with face bounding box.
+
+---
+
+## Technologies Used
 
 - Python
+- TensorFlow
+- Keras
+- EfficientNetB4
 - OpenCV
 - NumPy
-- Face Recognition Library
-- Deep Learning
-- Jupyter Notebook
-- Google Colab
+- Matplotlib
+- Scikit-learn
 
 ---
 
-📥 Installation
+## Future Enhancements
 
-pip install opencv-python
-pip install face_recognition
-pip install numpy
-
----
-
-📂 Project Structure
-
-Face-Recognition-System/
-│
-├── dataset/
-├── images/
-├── models/
-├── face_recognition.ipynb
-├── requirements.txt
-└── README.md
+- Real-Time Webcam Emotion Recognition
+- EfficientNetV2 Implementation
+- Mobile Deployment
+- Web Application Deployment
+- Model Optimization
 
 ---
 
-📥 Import Libraries
+## Author
 
-import cv2
-import face_recognition
-import numpy as np
+Mettela Venkata Maharshi
 
----
+B.Tech - Computer Science and Engineering
 
-📁 Load Known Face
-
-known_image = face_recognition.load_image_file(
-    "known_person.jpg"
-)
-
-known_encoding = face_recognition.face_encodings(
-    known_image
-)[0]
-
----
-
-🤖 Face Recognition Model
-
-known_face_encodings = [known_encoding]
-known_face_names = ["Maharshi"]
-
----
-
-🎥 Real-Time Face Recognition
-
-video_capture = cv2.VideoCapture(0)
-
-while True:
-
-    ret, frame = video_capture.read()
-
-    rgb_frame = frame[:, :, ::-1]
-
-    face_locations = face_recognition.face_locations(
-        rgb_frame
-    )
-
-    face_encodings = face_recognition.face_encodings(
-        rgb_frame,
-        face_locations
-    )
-
-    for (top, right, bottom, left), face_encoding in zip(
-        face_locations,
-        face_encodings
-    ):
-
-        matches = face_recognition.compare_faces(
-            known_face_encodings,
-            face_encoding
-        )
-
-        name = "Unknown"
-
-        if True in matches:
-            name = "Maharshi"
-
-        cv2.rectangle(
-            frame,
-            (left, top),
-            (right, bottom),
-            (0,255,0),
-            2
-        )
-
-        cv2.putText(
-            frame,
-            name,
-            (left, top-10),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.8,
-            (0,255,0),
-            2
-        )
-
-    cv2.imshow("Face Recognition", frame)
-
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
-
-video_capture.release()
-cv2.destroyAllWindows()
-
----
-
-📈 Results
-
-- Face Detection Successful
-- Face Recognition Successful
-- Real-Time Webcam Prediction
-- Person Name Displayed on Screen
-
----
-
-🚀 Future Enhancements
-
-- Face Mask Detection
-- Emotion Recognition
-- Attendance Management System
-- Face Anti-Spoofing
-- Cloud Deployment
-- Mobile Application Integration
-
----
-
-✅ Conclusion
-
-This project demonstrates a complete Face Recognition System using Deep Learning and OpenCV. The system can accurately detect and recognize faces in real-time and has applications in security, authentication, and attendance systems.
-
----
-
-👨‍💻 Author
-
-Maharshi Venkata
-
-GitHub Username: VenkataMaharshi37
+Facial Emotion Recognition using Deep Learning and EfficientNetB4
+"""
