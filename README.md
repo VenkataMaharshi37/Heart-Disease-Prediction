@@ -1,21 +1,13 @@
-# Face-Recognition-Prediction
-
-# Face Recognition Prediction using Machine Learning
-
-readme_content = """
-# Facial Emotion Recognition using EfficientNetB4 on RAF-DB Dataset
+# Facial Emotion Recognition Using EfficientNetB4
 
 ## Project Overview
 
-This project implements a Facial Emotion Recognition (FER) system using Deep Learning and Transfer Learning techniques. The model is trained on the RAF-DB dataset and classifies facial expressions into seven emotion categories.
-
----
+This project is a Facial Emotion Recognition System developed using the RAF-DB dataset and EfficientNetB4. The model classifies facial expressions into seven emotion categories.
 
 ## Dataset
 
-Dataset: RAF-DB (Real-world Affective Faces Database)
+The RAF-DB dataset contains facial images labeled with seven emotions:
 
-Emotion Classes:
 - Angry
 - Disgust
 - Fear
@@ -23,234 +15,6 @@ Emotion Classes:
 - Sad
 - Surprise
 - Neutral
-
----
-
-## Step 1: Dataset Download
-
-The dataset is downloaded from Kaggle and extracted into the working directory.
-
-Commands Used:
-
-- Download RAF-DB dataset
-- Extract ZIP file
-- Verify folder structure
-
-Purpose:
-To prepare the dataset for training and testing.
-
----
-
-## Step 2: Import Required Libraries
-
-The project uses the following libraries:
-
-- TensorFlow and Keras for Deep Learning
-- NumPy for numerical operations
-- OpenCV for image processing and face detection
-- Matplotlib for visualization
-- Scikit-learn for class weight calculation
-
-Purpose:
-These libraries provide all tools required for preprocessing, training, evaluation, and prediction.
-
----
-
-## Step 3: Data Preprocessing and Augmentation
-
-ImageDataGenerator is used for image preprocessing.
-
-Techniques Applied:
-
-- Rotation
-- Zoom
-- Width Shift
-- Height Shift
-- Shear Transformation
-- Brightness Adjustment
-- Horizontal Flip
-- Validation Split
-
-Purpose:
-To increase dataset diversity and reduce overfitting.
-
-Image Size:
-380 x 380
-
-Batch Size:
-32
-
----
-
-## Step 4: Loading Dataset
-
-The dataset is loaded using flow_from_directory().
-
-Three datasets are created:
-
-1. Training Dataset
-2. Validation Dataset
-3. Testing Dataset
-
-Purpose:
-To feed images into the neural network in batches.
-
----
-
-## Step 5: Building the Model
-
-Base Model:
-EfficientNetB4 (Pretrained on ImageNet)
-
-Configuration:
-
-- include_top=False
-- input_shape=(380,380,3)
-
-Purpose:
-EfficientNetB4 extracts high-level facial features from images.
-
----
-
-## Step 6: Custom Classification Layers
-
-The following layers are added:
-
-- GlobalAveragePooling2D
-- BatchNormalization
-- Dense(1024)
-- Dropout(0.5)
-- Dense(512)
-- Dropout(0.4)
-- Dense(256)
-- Dropout(0.3)
-- Softmax Output Layer
-
-Purpose:
-To classify extracted features into emotion categories.
-
----
-
-## Step 7: Model Compilation
-
-Optimizer:
-Adam
-
-Learning Rate:
-0.00005
-
-Loss Function:
-Categorical Crossentropy
-
-Metric:
-Accuracy
-
-Purpose:
-Configure the training process.
-
----
-
-## Step 8: Callbacks
-
-EarlyStopping:
-Stops training when validation accuracy stops improving.
-
-ReduceLROnPlateau:
-Reduces learning rate automatically when validation loss stops improving.
-
-ModelCheckpoint:
-Saves the best model during training.
-
-Purpose:
-Improve training efficiency and prevent overfitting.
-
----
-
-## Step 9: Class Weight Calculation
-
-Class weights are calculated using compute_class_weight().
-
-Purpose:
-Handle class imbalance and improve performance on minority classes.
-
----
-
-## Step 10: Initial Training
-
-The EfficientNetB4 base model is frozen.
-
-Training Epochs:
-35
-
-Purpose:
-Train only the newly added classification layers.
-
----
-
-## Step 11: Fine-Tuning
-
-The last layers of EfficientNetB4 are unfrozen.
-
-Training Epochs:
-20
-
-Learning Rate:
-0.00001
-
-Purpose:
-Improve model performance by adapting EfficientNet features to RAF-DB data.
-
----
-
-## Step 12: Model Evaluation
-
-The trained model is evaluated on the test dataset.
-
-Metrics:
-
-- Test Loss
-- Test Accuracy
-
-Purpose:
-Measure final model performance.
-
----
-
-## Step 13: Accuracy Visualization
-
-Training and validation accuracy are plotted using Matplotlib.
-
-Purpose:
-Visualize model learning and detect overfitting.
-
----
-
-## Step 14: Saving the Model
-
-Model File:
-final_rafdb_model.keras
-
-Purpose:
-Save the trained model for future use.
-
----
-
-## Step 15: Emotion Prediction on New Images
-
-Prediction Process:
-
-1. Load image using OpenCV.
-2. Detect face using Haar Cascade.
-3. Crop detected face.
-4. Resize image.
-5. Normalize pixel values.
-6. Predict emotion using trained model.
-7. Display emotion label on image.
-
-Output:
-Predicted emotion along with face bounding box.
-
----
 
 ## Technologies Used
 
@@ -261,25 +25,392 @@ Predicted emotion along with face bounding box.
 - OpenCV
 - NumPy
 - Matplotlib
-- Scikit-learn
+
+## Model Architecture
+
+The project uses EfficientNetB4 as the base model with transfer learning.
+
+## Step 1: Download and Extract Dataset
+
+### Code
+
+!kaggle datasets download -d shuvoalok/raf-db-dataset
+!unzip raf-db-dataset.zip
+
+### Explanation
+
+This step downloads the RAF-DB facial emotion dataset from Kaggle and extracts all files into the Google Colab environment.
 
 ---
 
-## Future Enhancements
+## Step 2: Verify Dataset Location
 
-- Real-Time Webcam Emotion Recognition
-- EfficientNetV2 Implementation
-- Mobile Deployment
-- Web Application Deployment
-- Model Optimization
+### Code
+
+!ls /content
+!find /content -type d
+
+### Explanation
+
+These commands display available files and folders to verify that the dataset has been downloaded and extracted successfully.
 
 ---
 
-## Author
+## Step 3: Import Required Libraries
 
-Mettela Venkata Maharshi
+### Code
 
-B.Tech - Computer Science and Engineering
+import tensorflow as tf
+import numpy as np
+import matplotlib.pyplot as plt
 
-Facial Emotion Recognition using Deep Learning and EfficientNetB4
-"""
+### Explanation
+
+TensorFlow is used for building and training the deep learning model, NumPy handles numerical operations, and Matplotlib is used for plotting graphs.
+
+---
+
+## Step 4: Import Deep Learning Components
+
+### Code
+
+from tensorflow.keras.preprocessing.image import ImageDataGenerator
+from tensorflow.keras.applications import EfficientNetB4
+from tensorflow.keras.layers import Dense, Dropout, GlobalAveragePooling2D
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import BatchNormalization
+from tensorflow.keras.callbacks import EarlyStopping, ReduceLROnPlateau, ModelCheckpoint
+from tensorflow.keras.optimizers import Adam
+
+### Explanation
+
+These modules are used to create the EfficientNetB4 model, perform data augmentation, add custom layers, and manage the training process.
+
+---
+
+## Step 5: Define Dataset Paths
+
+### Code
+
+train_dir="/content/DATASET/train"
+test_dir="/content/DATASET/test"
+
+### Explanation
+
+The training and testing dataset locations are stored in variables for easy access throughout the project.
+
+---
+
+## Step 6: Create Data Augmentation Pipeline
+
+### Code
+
+train_datagen=ImageDataGenerator(
+    preprocessing_function=preprocess_input,
+    rotation_range=30,
+    zoom_range=0.3,
+    width_shift_range=0.3,
+    height_shift_range=0.3,
+    shear_range=0.3,
+    brightness_range=[0.8,1.2],
+    horizontal_flip=True,
+    validation_split=0.2
+)
+
+### Explanation
+
+Data augmentation increases dataset diversity by creating modified versions of images. This helps reduce overfitting and improves model performance.
+
+---
+
+## Step 7: Load Training, Validation and Test Data
+
+### Code
+
+train_data=train_datagen.flow_from_directory(...)
+val_data=train_datagen.flow_from_directory(...)
+test_data=test_datagen.flow_from_directory(...)
+
+### Explanation
+
+Images are loaded in batches from the dataset folders. Training data is used for learning, validation data monitors performance during training, and test data evaluates the final model.
+
+---
+
+## Step 8: Load EfficientNetB4
+
+### Code
+
+base_model=EfficientNetB4(
+    weights='imagenet',
+    include_top=False,
+    input_shape=(380,380,3)
+)
+
+### Explanation
+
+EfficientNetB4 is a pre-trained Convolutional Neural Network. Using ImageNet weights allows the model to leverage previously learned image features.
+
+---
+
+## Step 9: Freeze Pre-trained Layers
+
+### Code
+
+base_model.trainable=False
+
+### Explanation
+
+All EfficientNetB4 layers are frozen initially so that only the newly added classification layers are trained.
+
+---
+
+## Step 10: Build Classification Model
+
+### Code
+
+model=Sequential([
+    base_model,
+    GlobalAveragePooling2D(),
+    BatchNormalization(),
+    Dense(1024,activation='relu'),
+    Dropout(0.5),
+    Dense(512,activation='relu'),
+    Dropout(0.4),
+    Dense(256,activation='relu'),
+    Dropout(0.3),
+    Dense(train_data.num_classes,activation='softmax')
+])
+
+### Explanation
+
+Custom layers are added on top of EfficientNetB4 to classify facial expressions into seven emotion categories.
+
+---
+
+## Step 11: Compile Model
+
+### Code
+
+model.compile(
+    optimizer=Adam(learning_rate=0.00005),
+    loss='categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+### Explanation
+
+The model uses the Adam optimizer and categorical cross-entropy loss because emotion recognition is a multi-class classification problem.
+
+---
+
+## Step 12: Configure Training Callbacks
+
+### Code
+
+EarlyStopping()
+ReduceLROnPlateau()
+ModelCheckpoint()
+
+### Explanation
+
+These callbacks help stop unnecessary training, reduce learning rate when improvement slows, and save the best-performing model automatically.
+
+---
+
+## Step 13: Handle Class Imbalance
+
+### Code
+
+class_weights=compute_class_weight(...)
+
+### Explanation
+
+Class weights ensure that minority emotion classes receive equal importance during training.
+
+---
+
+## Step 14: Initial Model Training
+
+### Code
+
+history=model.fit(
+    train_data,
+    validation_data=val_data,
+    epochs=35
+)
+
+### Explanation
+
+The model learns facial features from the RAF-DB dataset over multiple training epochs.
+
+---
+
+## Step 15: Fine Tuning
+
+### Code
+
+base_model.trainable=True
+
+for layer in base_model.layers[:-20]:
+    layer.trainable=False
+
+### Explanation
+
+The final layers of EfficientNetB4 are unfrozen, allowing the model to learn more dataset-specific features.
+
+---
+
+## Step 16: Fine-Tuning Training
+
+### Code
+
+history_fine=model.fit(
+    train_data,
+    validation_data=val_data,
+    epochs=20
+)
+
+### Explanation
+
+Additional training improves model accuracy and overall performance.
+
+---
+
+## Step 17: Evaluate Model
+
+### Code
+
+loss,accuracy=model.evaluate(test_data)
+
+### Explanation
+
+The trained model is evaluated on unseen test images to measure generalization performance.
+
+---
+
+## Step 18: Plot Accuracy Graph
+
+### Code
+
+plt.plot(train_acc)
+plt.plot(val_acc)
+
+### Explanation
+
+Training and validation accuracy curves help analyze learning behavior and detect overfitting.
+
+---
+
+## Step 19: Save Trained Model
+
+### Code
+
+model.save("final_rafdb_model.keras")
+
+### Explanation
+
+The trained EfficientNetB4 model is saved for future emotion prediction.
+
+---
+
+Emotion Prediction
+
+## Step 20: Load Saved Model
+
+### Code
+
+model=tf.keras.models.load_model(
+    "final_rafdb_model.keras"
+)
+
+### Explanation
+
+Loads the saved emotion recognition model.
+
+---
+
+## Step 21: Define Emotion Labels
+
+### Code
+
+emotion_labels=[
+'Angry',
+'Disgust',
+'Fear',
+'Happy',
+'Sad',
+'Surprise',
+'Neutral'
+]
+
+### Explanation
+
+Maps model output indices to actual emotion names.
+
+---
+
+## Step 22: Load Test Image
+
+### Code
+
+img=cv2.imread("/content/surprise.jpg")
+
+### Explanation
+
+Loads a new image for emotion prediction.
+
+---
+
+## Step 23: Detect Faces
+
+### Code
+
+faces=face_cascade.detectMultiScale(...)
+
+### Explanation
+
+OpenCV Haar Cascade detects faces within the image.
+
+---
+
+## Step 24: Preprocess Face Region
+
+### Code
+
+roi=cv2.resize(roi,(48,48))
+roi=roi/255.0
+
+### Explanation
+
+The detected face is resized and normalized before being passed to the model.
+
+---
+
+## Step 25: Predict Emotion
+
+### Code
+
+prediction=model.predict(roi)
+emotion=emotion_labels[np.argmax(prediction)]
+
+### Explanation
+
+The model predicts the most probable emotion class.
+
+---
+
+## Step 26: Display Result
+
+### Code
+
+cv2.putText(...)
+cv2.rectangle(...)
+
+### Explanation
+
+The predicted emotion label is displayed above the detected face, and a bounding box is drawn around it.
+
+## Conclusion
+
+This project uses EfficientNetB4 and transfer learning to classify facial emotions from images. The trained model can detect faces and predict emotions such as Happy, Sad, Angry, Fear, Surprise, Disgust, and Neutral.
