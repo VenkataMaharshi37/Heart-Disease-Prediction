@@ -4,6 +4,21 @@
 
 This project is a Facial Emotion Recognition System developed using the RAF-DB dataset and EfficientNetB4. The model classifies facial expressions into seven emotion categories.
 
+## Project Structure
+
+Facial-Emotion-Recognition/
+│
+├── README.md
+├── requirements.txt
+├── notebooks/
+│   └── Facial_Emotion_Recognition.ipynb
+├── models/
+│   └── final_rafdb_model.keras
+├── dataset/
+│   ├── train/
+│   └── test/
+├── images/
+└── results/
 ## Dataset
 
 The RAF-DB dataset contains facial images labeled with seven emotions:
